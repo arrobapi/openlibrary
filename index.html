@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenLibrary Explorer - Descubre Libros</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <h1>OpenLibrary Explorer</h1>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+                    <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Sección de búsqueda -->
+            <section class="search-section">
+                <h2 class="section-title">Encuentra tu próximo libro</h2>
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Buscar por título, autor o ISBN..."
+                            autocomplete="off"
+                        >
+                    </div>
+                    <button id="search-btn" class="search-btn">Buscar</button>
+                </div>
+                <div class="search-filters">
+                    <button class="filter-btn active" data-filter="title">Título</button>
+                    <button class="filter-btn" data-filter="author">Autor</button>
+                    <button class="filter-btn" data-filter="isbn">ISBN</button>
+                </div>
+            </section>
+
+            <!-- Estado de carga -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Buscando libros...</p>
+            </div>
+
+            <!-- Resultados de búsqueda -->
+            <section id="search-results" class="results-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Resultados de búsqueda</h2>
+                    <span id="results-count" class="results-count"></span>
+                </div>
+                <div id="results-grid" class="books-grid"></div>
+                <div id="pagination" class="pagination hidden">
+                    <button id="prev-page" class="page-btn" disabled>← Anterior</button>
+                    <span id="page-info" class="page-info"></span>
+                    <button id="next-page" class="page-btn">Siguiente →</button>
+                </div>
+            </section>
+
+            <!-- Libros populares -->
+            <section id="popular-section" class="popular-section">
+                <h2 class="section-title">Libros Populares</h2>
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="fiction">Ficción</button>
+                    <button class="category-tab" data-category="science">Ciencia</button>
+                    <button class="category-tab" data-category="history">Historia</button>
+                    <button class="category-tab" data-category="philosophy">Filosofía</button>
+                    <button class="category-tab" data-category="computers">Tecnología</button>
+                </div>
+                <div id="popular-grid" class="books-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de detalles del libro -->
+    <div id="book-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button id="modal-close" class="modal-close" aria-label="Cerrar">×</button>
+            <div id="modal-body" class="modal-body">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación -->
+    <div id="notification" class="notification hidden">
+        <p id="notification-text"></p>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Datos proporcionados por <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></p>
+            <p class="footer-note">Creado con ❤️ para amantes de los libros</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
